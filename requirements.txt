@@ -1,0 +1,30 @@
+# ─── AI-Based Pose Detection System ────────────────────────────────────────
+# Install all dependencies with:
+#   pip install -r requirements.txt
+#
+# Tested on Python 3.9 – 3.11
+
+# Core vision & AI
+opencv-python>=4.8.0        # Webcam capture and frame rendering
+mediapipe>=0.10.9           # Google's real-time pose landmark detection
+
+# Numerical computing (used by posture_detection.py and alert.py)
+numpy>=1.24.0
+
+# Text-to-Speech (optional but recommended – provides cross-platform TTS)
+# pyttsx3 works offline on Windows, macOS, Linux (espeak)
+pyttsx3>=2.90
+
+# ─── Platform-specific notes ────────────────────────────────────────────────
+# Windows : winsound (built-in) handles beep; SAPI handles TTS.
+# macOS   : afplay + 'say' command handle audio/TTS (no extra packages needed).
+# Linux   : Install system packages for best experience:
+#             sudo apt install espeak alsa-utils
+#           or:
+#             sudo apt install festival
+#
+# If you see "No module named 'pyttsx3'" errors, run:
+#   pip install pyttsx3
+#
+# If TTS doesn't work on Linux without a speaker/GUI, the system
+# gracefully prints the message to the console instead.
